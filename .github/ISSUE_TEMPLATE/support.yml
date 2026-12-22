@@ -1,0 +1,27 @@
+name: Support / Setup Help
+description: Ask for help installing or using RayStealPack with your client or RaySteal server.
+title: "[Support]: "
+labels: ["question"]
+body:
+  - type: input
+    id: mc_version
+    attributes:
+      label: Minecraft Version
+      placeholder: "e.g., 1.21.11, 26.4.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: setup
+    attributes:
+      label: Setup Type
+      options:
+        - Client resource pack
+        - Server resource pack (server.properties)
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Question
+    validations:
+      required: true

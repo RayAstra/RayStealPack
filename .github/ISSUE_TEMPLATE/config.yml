@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Live Documentation & Recipes
+    url: https://rayastra.github.io/RayStealPack/
+    about: Browse custom items, crafting recipes, add-ons, and setup instructions.
+  - name: RaySteal Plugin Docs
+    url: https://rayastra.github.io/RaySteal/
+    about: Documentation and issues for the companion RaySteal Lifesteal plugin.
+  - name: Discussions
+    url: https://github.com/RayAstra/RayStealPack/discussions
+    about: Ask questions and share feedback with the community.

@@ -1,0 +1,18 @@
+name: Feature Request
+description: Suggest a new texture, add-on, or improvement for RayStealPack.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Suggestion
+      description: Describe the texture, add-on, or visual change you would like.
+    validations:
+      required: true
+  - type: textarea
+    id: reason
+    attributes:
+      label: Why would it help?
+    validations:
+      required: false

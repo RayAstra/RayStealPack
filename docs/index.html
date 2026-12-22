@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RayStealPack — Custom Textures &amp; Crafting Recipes for RaySteal</title>
+  <meta name="description" content="Official companion resource pack for the RaySteal Lifesteal plugin. Heart, Revival Totem, Greater Heart, and Mythic Heart textures with actual crafting recipes, optional add-ons, and Minecraft 1.20.5–26.4.1 support." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="RayStealPack — Custom Textures &amp; Crafting Recipes" />
+  <meta property="og:description" content="Companion resource pack for RaySteal with Heart, Revival Totem, Greater Heart, and Mythic Heart artwork, crafting recipes, and optional add-ons." />
+  <meta property="og:url" content="https://rayastra.github.io/RayStealPack/" />
+  <meta property="og:image" content="https://rayastra.github.io/RayStealPack/assets/banner.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RayStealPack — Custom Textures &amp; Crafting Recipes" />
+  <meta name="twitter:description" content="Companion resource pack for RaySteal with Heart, Revival Totem, Greater Heart, and Mythic Heart artwork, crafting recipes, and optional add-ons." />
+  <meta name="twitter:image" content="https://rayastra.github.io/RayStealPack/assets/banner.png" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+  <style>
+    :root {
+      --bg: #0c090b;
+      --surface: #141013;
+      --surface-2: #1b1519;
+      --surface-3: #221b20;
+      --border: #2c2227;
+      --border-hi: #42333b;
+      --text: #efe9ec;
+      --muted: #a699a0;
+      --accent: #c81d37;
+      --accent-bright: #f04b5e;
+      --accent-soft: rgba(200, 29, 55, 0.16);
+      --gold: #d4a857;
+      --gold-soft: rgba(212, 168, 87, 0.12);
+      --ok: #3fb950;
+      --ok-soft: rgba(63, 185, 80, 0.12);
+      --emerald: #4cc96d;
+      --emerald-soft: rgba(76, 201, 109, 0.12);
+      --mythic: #a86bf5;
+      --mythic-soft: rgba(168, 107, 245, 0.14);
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(920px 440px at 50% -100px, rgba(200, 29, 55, 0.22), transparent 65%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: #ff7b8b; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(12, 9, 11, 0.88);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand:hover { text-decoration: none; }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      border: 1px solid var(--border-hi);
+      image-rendering: pixelated;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13.5px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); text-decoration: none; }
+
+    .hero {
+      padding: 46px 0 32px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hi);
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .badge.ruby { border-color: rgba(200, 29, 55, 0.5); background: var(--accent-soft); color: #ff99a8; }
+    .badge.ok { border-color: rgba(63, 185, 80, 0.45); background: var(--ok-soft); color: #7ee787; }
+    .badge.gold { border-color: rgba(212, 168, 87, 0.45); background: var(--gold-soft); color: #f1cf88; }
+    .badge.mythic { border-color: rgba(168, 107, 245, 0.45); background: var(--mythic-soft); color: #d5b4ff; }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(32px, 4.5vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 15.5px;
+      max-width: 560px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      border: 1px solid var(--border-hi);
+      background: var(--surface-2);
+      color: var(--text);
+      transition: border-color .15s, background .15s, transform .12s;
+    }
+
+    .btn:hover { text-decoration: none; border-color: #6b515e; background: var(--surface-3); transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); border-color: #e02c48; color: #fff; }
+    .btn.primary:hover { background: #dc2440; }
+
+    .banner-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+    }
+
+    .banner-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .banner-cap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    section {
+      padding: 36px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 23px;
+      letter-spacing: -0.015em;
+    }
+
+    .sec-sub {
+      margin: 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Style Switcher */
+    .switcher {
+      display: inline-flex;
+      border: 1px solid var(--border-hi);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .switcher button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--sans);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background .15s, color .15s;
+    }
+
+    .switcher button.active {
+      background: var(--accent-soft);
+      color: #ff99a8;
+      box-shadow: inset 0 0 0 1px rgba(200, 29, 55, 0.45);
+    }
+
+    /* Item Showcase Grid */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .item-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color .15s;
+    }
+
+    .item-card:hover { border-color: var(--border-hi); }
+
+    .item-preview {
+      height: 112px;
+      border-radius: 8px;
+      background:
+        linear-gradient(45deg, #191318 25%, transparent 25%),
+        linear-gradient(-45deg, #191318 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #191318 75%),
+        linear-gradient(-45deg, transparent 75%, #191318 75%),
+        #130e12;
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+    }
+
+    .item-preview img {
+      width: 76px;
+      height: 76px;
+      image-rendering: pixelated;
+      filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.55));
+    }
+
+    .item-card h3 {
+      margin: 0;
+      font-size: 15.5px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .cmd-pill {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: #f1cf88;
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 168, 87, 0.35);
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .item-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .item-meta code {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #e6d8de;
+      background: var(--surface-3);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .state-tag {
+      margin-top: auto;
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      width: fit-content;
+    }
+
+    .state-tag.on { color: #7ee787; background: var(--ok-soft); border: 1px solid rgba(63, 185, 80, 0.35); }
+    .state-tag.opt { color: #d5b4ff; background: var(--mythic-soft); border: 1px solid rgba(168, 107, 245, 0.35); }
+
+    /* Crafting Recipes */
+    .recipes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .recipe-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .recipe-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .recipe-top h3 {
+      margin: 0 0 3px;
+      font-size: 17px;
+    }
+
+    .recipe-top p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Authentic Dark Minecraft Crafting Bench */
+    .bench {
+      background: #1d171a;
+      border: 1px solid var(--border-hi);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 52px);
+      grid-template-rows: repeat(3, 52px);
+      gap: 4px;
+    }
+
+    .slot {
+      width: 52px;
+      height: 52px;
+      background: #141013;
+      border: 2px solid #2b2227;
+      border-top-color: #090708;
+      border-left-color: #090708;
+      border-bottom-color: #3c2f36;
+      border-right-color: #3c2f36;
+      border-radius: 4px;
+      display: grid;
+      place-items: center;
+      position: relative;
+      cursor: default;
+    }
+
+    .slot svg, .slot img {
+      width: 36px;
+      height: 36px;
+      image-rendering: pixelated;
+      display: block;
+    }
+
+    .slot[data-tip]:hover::after {
+      content: attr(data-tip);
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #120815;
+      color: #f4eef7;
+      border: 1px solid #6b3ea8;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-family: var(--mono);
+      white-space: nowrap;
+      z-index: 15;
+      pointer-events: none;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65);
+    }
+
+    .craft-arrow {
+      display: flex;
+      align-items: center;
+      color: var(--muted);
+    }
+
+    .slot.output {
+      width: 66px;
+      height: 66px;
+      border-color: rgba(212, 168, 87, 0.45);
+      background: radial-gradient(circle, rgba(212, 168, 87, 0.14), #141013 70%);
+    }
+
+    .slot.output img {
+      width: 48px;
+      height: 48px;
+    }
+
+    .ing-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .ing-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: #e4d8de;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+
+    .ing-chip svg {
+      width: 16px;
+      height: 16px;
+      image-rendering: pixelated;
+    }
+
+    .ing-chip strong {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--gold);
+    }
+
+    .recipe-note {
+      font-size: 12.5px;
+      color: var(--muted);
+      background: var(--surface-2);
+      border-left: 3px solid var(--border-hi);
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .recipe-note code {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #f3dce6;
+    }
+
+    .no-recipe-box {
+      background: #1d171a;
+      border: 1px dashed rgba(168, 107, 245, 0.45);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      min-height: 198px;
+    }
+
+    .no-recipe-box img {
+      width: 64px;
+      height: 64px;
+      image-rendering: pixelated;
+      flex-shrink: 0;
+    }
+
+    .no-recipe-box h4 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      color: #dfc3ff;
+    }
+
+    .no-recipe-box p {
+      margin: 0 0 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .no-recipe-box code {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #f3e8ff;
+      background: #120c18;
+      border: 1px solid rgba(168, 107, 245, 0.35);
+      padding: 5px 9px;
+      border-radius: 6px;
+    }
+
+    /* Add-ons & Features Grid */
+    .cards-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+    }
+
+    .card p {
+      margin: 0 0 10px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .card .meta-line {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--gold);
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-2);
+    }
+
+    tr:last-child td { border-bottom: 0; }
+    td code {
+      font-family: var(--mono);
+      font-size: 12px;
+      background: var(--surface-3);
+      padding: 1px 6px;
+      border-radius: 4px;
+      color: #f3dce6;
+    }
+
+    /* Code Snippet */
+    .code-box {
+      position: relative;
+      background: #100c0e;
+      border: 1px solid var(--border-hi);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      font-family: var(--mono);
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: #e9dde2;
+      overflow-x: auto;
+    }
+
+    .code-box pre { margin: 0; }
+
+    .copy-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      border: 1px solid var(--border-hi);
+      background: var(--surface-2);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { color: var(--text); border-color: #6b515e; }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 42px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .foot-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .foot-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .items-grid { grid-template-columns: repeat(2, 1fr); }
+      .recipes-grid, .cards-3, .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 520px) {
+      .items-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .craft-grid { grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(3, 44px); }
+      .slot { width: 44px; height: 44px; }
+      .slot svg { width: 30px; height: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Reusable inline pixel-art SVG symbols for vanilla crafting ingredients (no Mojang PNGs redistributed) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="ico-diamond-block" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect width="16" height="16" fill="#23969b"/>
+        <rect x="1" y="1" width="14" height="14" fill="#46ced1"/>
+        <rect x="2" y="2" width="12" height="12" fill="#63e8ea"/>
+        <rect x="3" y="3" width="10" height="10" fill="#4ad6d8"/>
+        <rect x="4" y="4" width="8" height="8" fill="#82f5f2"/>
+        <rect x="2" y="2" width="4" height="2" fill="#bafdfc"/>
+        <rect x="2" y="4" width="2" height="2" fill="#bafdfc"/>
+        <rect x="10" y="11" width="4" height="3" fill="#29aeb3"/>
+        <rect x="1" y="14" width="14" height="1" fill="#1b7478"/>
+        <rect x="14" y="1" width="1" height="14" fill="#1b7478"/>
+      </symbol>
+
+      <symbol id="ico-gold-block" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect width="16" height="16" fill="#b87c14"/>
+        <rect x="1" y="1" width="14" height="14" fill="#e6b82e"/>
+        <rect x="2" y="2" width="12" height="12" fill="#f7da59"/>
+        <rect x="3" y="3" width="10" height="10" fill="#efc83f"/>
+        <rect x="4" y="4" width="8" height="8" fill="#fbe97d"/>
+        <rect x="2" y="2" width="5" height="2" fill="#fff6b8"/>
+        <rect x="10" y="10" width="4" height="4" fill="#cf9c21"/>
+        <rect x="1" y="14" width="14" height="1" fill="#9c660e"/>
+        <rect x="14" y="1" width="1" height="14" fill="#9c660e"/>
+      </symbol>
+
+      <symbol id="ico-emerald-block" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect width="16" height="16" fill="#0d7a2d"/>
+        <rect x="1" y="1" width="14" height="14" fill="#1eb84d"/>
+        <rect x="2" y="2" width="12" height="12" fill="#46dc74"/>
+        <rect x="3" y="3" width="10" height="10" fill="#27c959"/>
+        <rect x="5" y="4" width="6" height="8" fill="#6ff096"/>
+        <rect x="4" y="5" width="8" height="6" fill="#6ff096"/>
+        <rect x="4" y="3" width="3" height="2" fill="#b7ffcb"/>
+        <rect x="1" y="14" width="14" height="1" fill="#095e22"/>
+        <rect x="14" y="1" width="1" height="14" fill="#095e22"/>
+      </symbol>
+
+      <symbol id="ico-netherite-block" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect width="16" height="16" fill="#201d21"/>
+        <rect x="1" y="1" width="14" height="14" fill="#3a333b"/>
+        <rect x="2" y="2" width="12" height="12" fill="#4a424b"/>
+        <rect x="3" y="3" width="10" height="10" fill="#3d353e"/>
+        <rect x="2" y="2" width="12" height="1" fill="#635a64"/>
+        <rect x="2" y="2" width="1" height="12" fill="#635a64"/>
+        <rect x="5" y="5" width="6" height="6" fill="#2f2930"/>
+        <rect x="6" y="6" width="4" height="4" fill="#4f4650"/>
+        <rect x="6" y="6" width="2" height="1" fill="#756b76"/>
+        <rect x="1" y="14" width="14" height="1" fill="#171418"/>
+        <rect x="14" y="1" width="1" height="14" fill="#171418"/>
+      </symbol>
+
+      <symbol id="ico-nether-star" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect x="7" y="1" width="2" height="14" fill="#d9f0f0"/>
+        <rect x="1" y="7" width="14" height="2" fill="#d9f0f0"/>
+        <rect x="5" y="5" width="6" height="6" fill="#f5ffff"/>
+        <rect x="4" y="4" width="2" height="2" fill="#b7d8de"/>
+        <rect x="10" y="4" width="2" height="2" fill="#b7d8de"/>
+        <rect x="4" y="10" width="2" height="2" fill="#b7d8de"/>
+        <rect x="10" y="10" width="2" height="2" fill="#b7d8de"/>
+        <rect x="6" y="6" width="4" height="4" fill="#ffffff"/>
+        <rect x="7" y="2" width="2" height="2" fill="#e6faff"/>
+        <rect x="7" y="12" width="2" height="2" fill="#c3dde0"/>
+      </symbol>
+
+      <symbol id="ico-totem" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect x="5" y="1" width="6" height="6" fill="#8f6b24"/>
+        <rect x="6" y="2" width="4" height="4" fill="#e8c356"/>
+        <rect x="6" y="3" width="1" height="1" fill="#32a852"/>
+        <rect x="9" y="3" width="1" height="1" fill="#32a852"/>
+        <rect x="2" y="6" width="12" height="3" fill="#8f6b24"/>
+        <rect x="3" y="7" width="10" height="1" fill="#f2d672"/>
+        <rect x="5" y="7" width="6" height="7" fill="#8f6b24"/>
+        <rect x="6" y="8" width="4" height="5" fill="#e8c356"/>
+        <rect x="6" y="10" width="4" height="1" fill="#c4952b"/>
+        <rect x="7" y="13" width="2" height="2" fill="#8f6b24"/>
+        <rect x="7" y="13" width="2" height="1" fill="#f2d672"/>
+      </symbol>
+
+      <symbol id="ico-red-dye" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect x="6" y="2" width="4" height="2" fill="#7a1616"/>
+        <rect x="4" y="4" width="8" height="3" fill="#b81f1f"/>
+        <rect x="3" y="7" width="10" height="4" fill="#cf2626"/>
+        <rect x="4" y="11" width="8" height="2" fill="#9c1818"/>
+        <rect x="5" y="13" width="6" height="1" fill="#6e1111"/>
+        <rect x="5" y="5" width="3" height="2" fill="#ef5350"/>
+        <rect x="4" y="7" width="2" height="2" fill="#ef5350"/>
+        <rect x="7" y="8" width="4" height="2" fill="#e53935"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <img src="assets/icon.png" alt="RayStealPack icon" />
+        <span>RayStealPack</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#items">Items</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#addons">Add-ons</a>
+        <a href="#versions">Versions</a>
+        <a href="#install">Setup</a>
+        <a href="https://rayastra.github.io/RaySteal/" target="_blank" rel="noopener">RaySteal Plugin</a>
+        <a href="https://github.com/RayAstra/RayStealPack/issues" target="_blank" rel="noopener">Issues</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div>
+        <div class="badge-row">
+          <span class="badge ruby">v1.1</span>
+          <span class="badge ok">MC 1.20.5 – 26.4.1</span>
+          <span class="badge gold">All Rights Reserved</span>
+        </div>
+        <h1>RayStealPack</h1>
+        <p>
+          Companion resource pack for the <a href="https://rayastra.github.io/RaySteal/" target="_blank" rel="noopener"><strong>RaySteal</strong></a> Lifesteal plugin.
+          Clean halo-free artwork for the Heart, Revival Totem, Greater Heart, and Mythic Heart — with three optional add-ons while keeping the rest of Minecraft vanilla.
+        </p>
+        <div class="cta-row">
+          <a class="btn primary" href="#recipes">View Crafting Recipes</a>
+          <a class="btn" href="#addons">Optional Add-ons</a>
+          <a class="btn" href="https://github.com/RayAstra/RayStealPack/issues" target="_blank" rel="noopener">Report Issue</a>
+        </div>
+      </div>
+
+      <div class="banner-card">
+        <img src="assets/banner.png" alt="RaySteal — Steal hearts, craft, and revive" />
+        <div class="banner-cap">
+          <span>Matches RaySteal v2.0 defaults (CMD 1001–1004)</span>
+          <span>512×512 icon • 0 hard deps</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOM ITEMS SHOWCASE -->
+    <section id="items">
+      <div class="sec-head">
+        <div>
+          <h2>Custom Items</h2>
+          <p class="sec-sub">Only items with RaySteal's exact <code>CustomModelData</code> IDs change. Plain vanilla items and higher CMD IDs from other plugins stay untouched.</p>
+        </div>
+        <div class="switcher" role="tablist" aria-label="Texture style preview">
+          <button type="button" class="active" data-style="default" aria-selected="true">Default 64×64</button>
+          <button type="button" data-style="pixel" aria-selected="false">Classic Pixel 16×16</button>
+        </div>
+      </div>
+
+      <div class="items-grid">
+        <article class="item-card">
+          <div class="item-preview">
+            <img data-tex="heart" src="assets/heart.png" alt="Heart item texture" />
+          </div>
+          <h3>Heart <span class="cmd-pill">CMD 1001</span></h3>
+          <p class="item-meta">Base: <code>RED_DYE</code><br />Grants <strong>+1 permanent heart</strong>.</p>
+          <span class="state-tag on">Enabled by default</span>
+        </article>
+
+        <article class="item-card">
+          <div class="item-preview">
+            <img data-tex="revival_totem" src="assets/revival_totem.png" alt="Revival Totem item texture" />
+          </div>
+          <h3>Revival Totem <span class="cmd-pill">CMD 1002</span></h3>
+          <p class="item-meta">Base: <code>TOTEM_OF_UNDYING</code><br />Opens the revival menu to restore a player.</p>
+          <span class="state-tag on">Enabled by default</span>
+        </article>
+
+        <article class="item-card">
+          <div class="item-preview">
+            <img data-tex="greater_heart" src="assets/greater_heart.png" alt="Greater Heart item texture" />
+          </div>
+          <h3>Greater Heart <span class="cmd-pill">CMD 1003</span></h3>
+          <p class="item-meta">Base: <code>NETHER_STAR</code><br />Grants <strong>+2 permanent hearts</strong>.</p>
+          <span class="state-tag opt">Optional tier</span>
+        </article>
+
+        <article class="item-card">
+          <div class="item-preview">
+            <img data-tex="mythic_heart" src="assets/mythic_heart.png" alt="Mythic Heart item texture" />
+          </div>
+          <h3>Mythic Heart <span class="cmd-pill">CMD 1004</span></h3>
+          <p class="item-meta">Base: <code>ECHO_SHARD</code><br />Grants <strong>+5 permanent hearts</strong>.</p>
+          <span class="state-tag opt">Optional tier</span>
+        </article>
+      </div>
+    </section>
+
+    <!-- ACTUAL CRAFTING RECIPES -->
+    <section id="recipes">
+      <div class="sec-head">
+        <div>
+          <h2>Actual Crafting Recipes</h2>
+          <p class="sec-sub">Exact shaped recipes pulled directly from RaySteal's default <code>config.yml</code>. Hover any slot for the ingredient name.</p>
+        </div>
+        <div class="switcher" role="tablist" aria-label="Recipe preview style">
+          <button type="button" class="active" data-style="default" aria-selected="true">Default 64×64</button>
+          <button type="button" data-style="pixel" aria-selected="false">Classic Pixel 16×16</button>
+        </div>
+      </div>
+
+      <div class="recipes-grid">
+
+        <!-- 1. Heart Recipe -->
+        <article class="recipe-card">
+          <div class="recipe-top">
+            <div>
+              <h3>Heart</h3>
+              <p>Default shaped recipe • <code>crafting.heart-recipe</code></p>
+            </div>
+            <span class="badge ok">Enabled</span>
+          </div>
+
+          <div class="bench">
+            <div class="craft-grid" aria-label="Heart crafting grid">
+              <div class="slot" data-tip="Diamond Block"><svg><use href="#ico-diamond-block"/></svg></div>
+              <div class="slot" data-tip="Gold Block"><svg><use href="#ico-gold-block"/></svg></div>
+              <div class="slot" data-tip="Diamond Block"><svg><use href="#ico-diamond-block"/></svg></div>
+              <div class="slot" data-tip="Gold Block"><svg><use href="#ico-gold-block"/></svg></div>
+              <div class="slot" data-tip="Nether Star"><svg><use href="#ico-nether-star"/></svg></div>
+              <div class="slot" data-tip="Gold Block"><svg><use href="#ico-gold-block"/></svg></div>
+              <div class="slot" data-tip="Diamond Block"><svg><use href="#ico-diamond-block"/></svg></div>
+              <div class="slot" data-tip="Gold Block"><svg><use href="#ico-gold-block"/></svg></div>
+              <div class="slot" data-tip="Diamond Block"><svg><use href="#ico-diamond-block"/></svg></div>
+            </div>
+            <div class="craft-arrow" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+            </div>
+            <div class="slot output" data-tip="1× Heart (+1 permanent heart)">
+              <img data-tex="heart" src="assets/heart.png" alt="Crafted Heart" />
+            </div>
+          </div>
+
+          <div class="ing-list">
+            <span class="ing-chip"><svg><use href="#ico-diamond-block"/></svg><strong>4×</strong> Diamond Block</span>
+            <span class="ing-chip"><svg><use href="#ico-gold-block"/></svg><strong>4×</strong> Gold Block</span>
+            <span class="ing-chip"><svg><use href="#ico-nether-star"/></svg><strong>1×</strong> Nether Star</span>
+          </div>
+          <div class="recipe-note">Pattern: <code>DGD / GNG / DGD</code> — also viewable in-game with <code>/rs recipe</code>.</div>
+        </article>
+
+        <!-- 2. Revival Totem Recipe -->
+        <article class="recipe-card">
+          <div class="recipe-top">
+            <div>
+              <h3>Revival Totem</h3>
+              <p>Default shaped recipe • <code>crafting.revive-recipe</code></p>
+            </div>
+            <span class="badge ok">Enabled</span>
+          </div>
+
+          <div class="bench">
+            <div class="craft-grid" aria-label="Revival Totem crafting grid">
+              <div class="slot" data-tip="Empty"></div>
+              <div class="slot" data-tip="Emerald Block"><svg><use href="#ico-emerald-block"/></svg></div>
+              <div class="slot" data-tip="Empty"></div>
+              <div class="slot" data-tip="Diamond Block"><svg><use href="#ico-diamond-block"/></svg></div>
+              <div class="slot" data-tip="Totem of Undying"><svg><use href="#ico-totem"/></svg></div>
+              <div class="slot" data-tip="Diamond Block"><svg><use href="#ico-diamond-block"/></svg></div>
+              <div class="slot" data-tip="Empty"></div>
+              <div class="slot" data-tip="Netherite Block"><svg><use href="#ico-netherite-block"/></svg></div>
+              <div class="slot" data-tip="Empty"></div>
+            </div>
+            <div class="craft-arrow" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+            </div>
+            <div class="slot output" data-tip="1× Revival Totem">
+              <img data-tex="revival_totem" src="assets/revival_totem.png" alt="Crafted Revival Totem" />
+            </div>
+          </div>
+
+          <div class="ing-list">
+            <span class="ing-chip"><svg><use href="#ico-emerald-block"/></svg><strong>1×</strong> Emerald Block</span>
+            <span class="ing-chip"><svg><use href="#ico-diamond-block"/></svg><strong>2×</strong> Diamond Block</span>
+            <span class="ing-chip"><svg><use href="#ico-totem"/></svg><strong>1×</strong> Totem of Undying</span>
+            <span class="ing-chip"><svg><use href="#ico-netherite-block"/></svg><strong>1×</strong> Netherite Block</span>
+          </div>
+          <div class="recipe-note">Pattern: <code>&nbsp;E&nbsp; / DTD / &nbsp;N&nbsp;</code> — right-click to open the revival menu.</div>
+        </article>
+
+        <!-- 3. Greater Heart Recipe -->
+        <article class="recipe-card">
+          <div class="recipe-top">
+            <div>
+              <h3>Greater Heart</h3>
+              <p>Optional tier recipe • <code>items.heart-tiers.greater.recipe</code></p>
+            </div>
+            <span class="badge gold">Optional Tier</span>
+          </div>
+
+          <div class="bench">
+            <div class="craft-grid" aria-label="Greater Heart crafting grid">
+              <div class="slot" data-tip="Red Dye"><svg><use href="#ico-red-dye"/></svg></div>
+              <div class="slot" data-tip="Gold Block"><svg><use href="#ico-gold-block"/></svg></div>
+              <div class="slot" data-tip="Red Dye"><svg><use href="#ico-red-dye"/></svg></div>
+              <div class="slot" data-tip="Gold Block"><svg><use href="#ico-gold-block"/></svg></div>
+              <div class="slot" data-tip="Nether Star"><svg><use href="#ico-nether-star"/></svg></div>
+              <div class="slot" data-tip="Gold Block"><svg><use href="#ico-gold-block"/></svg></div>
+              <div class="slot" data-tip="Red Dye"><svg><use href="#ico-red-dye"/></svg></div>
+              <div class="slot" data-tip="Gold Block"><svg><use href="#ico-gold-block"/></svg></div>
+              <div class="slot" data-tip="Red Dye"><svg><use href="#ico-red-dye"/></svg></div>
+            </div>
+            <div class="craft-arrow" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+            </div>
+            <div class="slot output" data-tip="1× Greater Heart (+2 permanent hearts)">
+              <img data-tex="greater_heart" src="assets/greater_heart.png" alt="Crafted Greater Heart" />
+            </div>
+          </div>
+
+          <div class="ing-list">
+            <span class="ing-chip"><svg><use href="#ico-red-dye"/></svg><strong>4×</strong> Red Dye</span>
+            <span class="ing-chip"><svg><use href="#ico-gold-block"/></svg><strong>4×</strong> Gold Block</span>
+            <span class="ing-chip"><svg><use href="#ico-nether-star"/></svg><strong>1×</strong> Nether Star</span>
+          </div>
+          <div class="recipe-note">Pattern: <code>HGH / GNG / HGH</code> — disabled by default. Set <code>items.heart-tiers.greater.enabled: true</code> in RaySteal's <code>config.yml</code> to activate.</div>
+        </article>
+
+        <!-- 4. Mythic Heart (No Default Recipe) -->
+        <article class="recipe-card">
+          <div class="recipe-top">
+            <div>
+              <h3>Mythic Heart</h3>
+              <p>Optional tier • <code>items.heart-tiers.mythic</code></p>
+            </div>
+            <span class="badge mythic">No Default Recipe</span>
+          </div>
+
+          <div class="no-recipe-box">
+            <img data-tex="mythic_heart" src="assets/mythic_heart.png" alt="Mythic Heart texture" />
+            <div>
+              <h4>Command / Admin Reward by Default</h4>
+              <p>
+                <code>enable-recipe</code> is set to <code>false</code> in RaySteal's default config.
+                Enable the tier in <code>config.yml</code>, then grant it via command or add your own shaped recipe.
+              </p>
+              <code>/rs giveheart &lt;player&gt; 1 mythic</code>
+            </div>
+          </div>
+
+          <div class="recipe-note">Texture is active automatically whenever an item uses <code>ECHO_SHARD</code> with <code>CustomModelData: 1004</code>.</div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- OPTIONAL ADD-ONS -->
+    <section id="addons">
+      <div class="sec-head">
+        <div>
+          <h2>Optional Add-ons</h2>
+          <p class="sec-sub">Place any add-on <strong>above</strong> the main <code>RayStealPack</code> in <strong>Options → Resource Packs</strong>.</p>
+        </div>
+      </div>
+
+      <div class="cards-3">
+        <div class="card">
+          <h3>Animated Pulse Add-on</h3>
+          <p>Smooth 8-frame living heartbeat glow on all three hearts and a soft emerald/gold shimmer across the Revival Totem.</p>
+          <span class="meta-line">Vanilla-safe • No mods required</span>
+        </div>
+
+        <div class="card">
+          <h3>Classic Pixel Add-on</h3>
+          <p>Replaces the 64×64 textures with crisp 16×16 vanilla-style pixel art matching RaySteal's branding. Do not stack on top of Animated.</p>
+          <span class="meta-line">Vanilla-safe • No mods required</span>
+        </div>
+
+        <div class="card">
+          <h3>Emissive Glow Add-on</h3>
+          <p>Adds subtle low-light glow to the heart cores, gold rim, astral cyan stars, and green Revival Totem center in dark caves and night PvP.</p>
+          <span class="meta-line">OptiFine / Continuity • Harmless without</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORTED VERSIONS -->
+    <section id="versions">
+      <div class="sec-head">
+        <div>
+          <h2>Supported Versions</h2>
+          <p class="sec-sub">One main download spans Minecraft Java Edition <strong>1.20.5</strong> through <strong>26.4.1</strong> (formats <code>32</code>–<code>104.0</code>) with no overlays required.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Minecraft Range</th>
+              <th>Pack Formats</th>
+              <th>Item Override System</th>
+              <th>Compatibility Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>1.20.5 – 1.21.3</code></td>
+              <td><code>32</code>, <code>34</code>, <code>42</code></td>
+              <td>Legacy <code>models/item/*.json</code> with upper-bound reset</td>
+              <td>Schema verified (live client test pending)</td>
+            </tr>
+            <tr>
+              <td><code>1.21.4 – 1.21.8</code></td>
+              <td><code>46</code>, <code>55</code>, <code>63</code>, <code>64</code></td>
+              <td>Modern <code>items/*.json</code> <code>range_dispatch</code></td>
+              <td>Schema &amp; <code>1.21.5</code> JAR verified (live client test pending)</td>
+            </tr>
+            <tr>
+              <td><code>1.21.9 – 1.21.11</code></td>
+              <td><code>69.0</code>, <code>75.0</code></td>
+              <td>Modern <code>items/*.json</code> + <code>min_format</code>/<code>max_format</code></td>
+              <td>Schema &amp; <code>1.21.11</code> JAR verified (live client test pending)</td>
+            </tr>
+            <tr>
+              <td><code>26.1 – 26.4.1</code></td>
+              <td><code>84.0</code>, <code>88.0</code>, <code>97.1</code>, <code>104.0</code></td>
+              <td>Modern <code>items/*.json</code> + split <code>items.json</code> atlas</td>
+              <td>Schema, <code>26.1.2</code>/<code>26.2</code> JAR &amp; bytecode verified (live client test pending)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- QUICK SETUP -->
+    <section id="install">
+      <div class="sec-head">
+        <div>
+          <h2>Quick Setup</h2>
+          <p class="sec-sub">Works as a personal client pack or as an auto-downloaded server resource pack.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div>
+          <h3 style="margin:0 0 10px;font-size:15.5px;">Client Installation</h3>
+          <div class="code-box">
+            <button type="button" class="copy-btn" data-copy="client-cmd">Copy</button>
+            <pre id="client-cmd">1. Download RayStealPack-1.1+mc1.20.5-26.4.1.zip
+2. Options > Resource Packs > Open Pack Folder
+3. Drop the ZIP (and any optional add-on) inside
+4. Enable RayStealPack, place add-ons ABOVE it
+5. Click Done</pre>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="margin:0 0 10px;font-size:15.5px;">Server Auto-Prompt (<code>server.properties</code>)</h3>
+          <div class="code-box">
+            <button type="button" class="copy-btn" data-copy="srv-cmd">Copy</button>
+            <pre id="srv-cmd">resource-pack=https://example.com/RayStealPack-1.1+mc1.20.5-26.4.1.zip
+resource-pack-sha1=&lt;paste-sha1-of-zip&gt;
+require-resource-pack=false</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>
+        <strong>RayStealPack</strong> v1.1 — Copyright &copy; 2026 Ray (RayAstra). <strong>All Rights Reserved.</strong><br />
+        <span>Documentation &amp; issue hub only — no raw pack source or ZIP files are hosted in this repository.</span>
+      </div>
+      <div class="foot-links">
+        <a href="https://github.com/RayAstra/RayStealPack" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/RayAstra/RayStealPack/issues" target="_blank" rel="noopener">Issues</a>
+        <a href="https://github.com/RayAstra/RayStealPack/discussions" target="_blank" rel="noopener">Discussions</a>
+        <a href="https://github.com/RayAstra/RayStealPack/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://rayastra.github.io/RaySteal/" target="_blank" rel="noopener">RaySteal Plugin</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var texMap = {
+        default: {
+          heart: "assets/heart.png",
+          revival_totem: "assets/revival_totem.png",
+          greater_heart: "assets/greater_heart.png",
+          mythic_heart: "assets/mythic_heart.png"
+        },
+        pixel: {
+          heart: "assets/pixel_heart.png",
+          revival_totem: "assets/pixel_revival_totem.png",
+          greater_heart: "assets/pixel_greater_heart.png",
+          mythic_heart: "assets/pixel_mythic_heart.png"
+        }
+      };
+
+      function setStyle(style) {
+        var imgs = document.querySelectorAll("img[data-tex]");
+        imgs.forEach(function (img) {
+          var key = img.getAttribute("data-tex");
+          if (texMap[style] && texMap[style][key]) {
+            img.src = texMap[style][key];
+          }
+        });
+        document.querySelectorAll(".switcher button").forEach(function (btn) {
+          var active = btn.getAttribute("data-style") === style;
+          btn.classList.toggle("active", active);
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+        });
+      }
+
+      document.querySelectorAll(".switcher button").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          setStyle(btn.getAttribute("data-style"));
+        });
+      });
+
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = document.getElementById(btn.getAttribute("data-copy"));
+          if (!target || !navigator.clipboard) return;
+          navigator.clipboard.writeText(target.textContent).then(function () {
+            var old = btn.textContent;
+            btn.textContent = "Copied";
+            setTimeout(function () { btn.textContent = old; }, 1400);
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

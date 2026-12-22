@@ -1,0 +1,36 @@
+name: Bug Report
+description: Report a missing texture, visual issue, or version compatibility bug in RayStealPack.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: mc_version
+    attributes:
+      label: Minecraft Version
+      placeholder: "e.g., 1.21.4, 1.21.11, 26.4.1"
+    validations:
+      required: true
+  - type: dropdown
+    id: packs
+    attributes:
+      label: Enabled Pack / Add-ons
+      multiple: true
+      options:
+        - Main Pack (RayStealPack 1.1)
+        - Animated Add-on
+        - Classic Pixel Add-on
+        - Emissive Glow Add-on
+    validations:
+      required: true
+  - type: input
+    id: mods
+    attributes:
+      label: Shaders / Mods (if any)
+      placeholder: "e.g., Vanilla, Sodium + Iris, Continuity, OptiFine"
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe what looks wrong and include screenshots if possible.
+    validations:
+      required: true
